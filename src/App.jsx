@@ -3,6 +3,7 @@ import {
   Search, Heart, ShoppingBag, User, X, Plus, Minus, Star,
   ChevronLeft, ChevronRight, Menu, Check, ArrowRight, Trash2,
 } from "lucide-react";
+import Chatbot from "./Chatbot.jsx";
 
 /* ---------------------------------------------------------------- */
 /* Brand tokens                                                     */
@@ -935,6 +936,9 @@ export default function App() {
 
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} onAuth={setUser} user={user} onLogout={() => setUser(null)} />}
       {toast && <Toast msg={toast} onView={() => { setToast(null); go("cart"); }} />}
+
+      {/* Floating chat assistant — knows about our catalogue */}
+      <Chatbot products={PRODUCTS} />
     </div>
   );
 }

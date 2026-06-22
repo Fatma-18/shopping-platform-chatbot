@@ -15,6 +15,7 @@
 - **Checkout** — validated contact, shipping and payment form
 - **Order confirmation** — generated order number and summary
 - **Search**, **wishlist**, and a **login / signup** modal
+- **AI chat assistant** — a floating chatbot powered by Google Gemini that knows the catalogue and can answer anything else
 - **Responsive** down to mobile, with a slide-out nav and bottom-sheet filters
 
 ## Tech stack
@@ -32,6 +33,10 @@ Requires [Node.js](https://nodejs.org/) 18 or newer.
 # install dependencies
 npm install
 
+# add your Gemini API key for the chatbot
+cp .env.example .env
+# then open .env and paste your key — get one free at https://aistudio.google.com/apikey
+
 # start the dev server (http://localhost:5173)
 npm run dev
 
@@ -42,19 +47,25 @@ npm run build
 npm run preview
 ```
 
+The chatbot button appears in the bottom-right corner on every page. Without a key it will still open but show an error when you send a message.
+
 ## Project structure
 
 ```
 ecru-store/
 ├── index.html            # Vite entry HTML
 ├── package.json
-├── vite.config.js
+├── vite.config.js        # also wires /api/chat into the dev server
 ├── tailwind.config.js
 ├── postcss.config.js
+├── .env.example          # GEMINI_API_KEY for the chatbot
+├── api/
+│   └── chat.js           # serverless endpoint → Gemini
 └── src/
     ├── main.jsx          # React root
     ├── index.css         # Tailwind directives
-    └── App.jsx           # The entire store (pages, state, components)
+    ├── App.jsx           # The whole store (pages, state, components)
+    └── Chatbot.jsx       # Floating chat widget
 ```
 
 The whole application lives in `src/App.jsx` as one self-contained component tree with simple state-based routing — easy to read top to bottom, and a natural place to split into separate files later.
@@ -69,10 +80,13 @@ To use your own images, replace the IDs in each product's `images` array, or cha
 
 ## Deployment
 
-The production build is a static site (`dist/`), deployable anywhere:
+The production build is a static site (`dist/`) plus one serverless function (`api/chat.js`), deployable anywhere that supports both:
 
-- **Vercel / Netlify** — import the repo; build command `npm run build`, output directory `dist`.
-- **GitHub Pages** — if deploying to `https://<user>.github.io/<repo>/`, set `base: '/<repo>/'` in `vite.config.js` before building.
+- **Vercel** (recommended) — import the repo; Vercel auto-detects the `api/` folder. Add `GEMINI_API_KEY` under Project → Settings → Environment Variables.
+- **Netlify** — works with [Netlify Functions](https://docs.netlify.com/functions/overview/); move `api/chat.js` to `netlify/functions/chat.js` and point the chatbot fetch URL to `/.netlify/functions/chat`. Add `GEMINI_API_KEY` in site env vars.
+- **GitHub Pages** — static-only, so the chatbot won't work there unless you host the `/api/chat` endpoint separately. For the storefront alone, set `base: '/<repo>/'` in `vite.config.js` before building.
+
+**Never commit your `.env` file.** The included `.gitignore` already excludes it.
 
 ## License
 
