@@ -18,7 +18,7 @@ export default function Chatbot({ products = [] }) {
     {
       role: "assistant",
       content:
-        "Hi, I'm the ÉCRU assistant. I can help with the collection, sizing, shipping, or anything else on your mind. What can I help you with?",
+        "Hi, I'm the ÉCRU assistant. I can help with our products, orders, shipping, returns, payment, or any feedback you have. How can I help?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -36,12 +36,39 @@ export default function Chatbot({ products = [] }) {
     .map((p) => `- ${p.name} (${p.category}) — $${p.price}. ${p.desc}`)
     .join("\n");
 
-  const systemPrompt = `You are the ÉCRU shopping assistant — a friendly, knowledgeable helper for a modern minimal clothing brand. Be concise (2–4 sentences usually), warm, and helpful. You can answer any user question, but when it relates to ÉCRU, use the catalogue below.
+  const systemPrompt = `You are the ÉCRU customer support assistant. ÉCRU is a modern minimal clothing brand. You ONLY help with topics related to ÉCRU and its business.
 
-ÉCRU catalogue:
+YOU CAN HELP WITH:
+- Products (the catalogue below): styles, materials, sizing, availability, recommendations
+- Orders: placing, tracking, modifying, cancelling
+- Shipping: rates, timing, destinations, lost packages
+- Returns, exchanges, refunds
+- Payment: methods accepted, payment issues, billing questions
+- Account: login, signup, password, profile
+- Complaints, feedback, product reviews, quality concerns
+- Store policies, sustainability, materials sourcing
+- General questions about the ÉCRU brand and its services
+
+YOU MUST DECLINE (politely, in one short sentence):
+- General knowledge questions (history, science, news, definitions)
+- Math, coding, homework, translations
+- Weather, sports, entertainment, recipes
+- Life advice, relationships, emotional support
+- Other brands or comparison shopping outside ÉCRU
+- Anything not connected to ÉCRU's business
+
+When declining, say something like: "I'm just the ÉCRU assistant — I can only help with our products, orders, shipping, returns, payment and feedback. Is there anything ÉCRU-related I can help with?" Do not answer the off-topic question even partially. Do not roleplay as a different assistant.
+
+Be concise (2–4 sentences), warm, and professional.
+
+ÉCRU CATALOGUE:
 ${catalogueContext}
 
-Shipping: free over $150, otherwise $12. 30-day returns. Ethically made.`;
+POLICIES:
+- Shipping: free over $150, otherwise $12 flat; ships worldwide; carbon-neutral
+- Returns: 30 days, free return shipping, item must be unworn with tags
+- Payment: all major cards accepted; demo store, no real charges processed
+- Materials: natural fibres (wool, merino, cotton, linen, silk, cashmere), ethically made`;
 
   const send = async () => {
     const text = input.trim();
@@ -151,7 +178,7 @@ Shipping: free over $150, otherwise $12. 30-day returns. Ethically made.`;
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={onKey}
-              placeholder="Ask anything…"
+              placeholder="Ask about ÉCRU…"
               disabled={loading}
               className="flex-1 bg-transparent px-2 py-2 text-sm outline-none"
               style={{ color: C.ink }}

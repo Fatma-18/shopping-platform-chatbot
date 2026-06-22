@@ -37,7 +37,7 @@ export default async function handler(req, res) {
 
     const body = {
       contents,
-      generationConfig: { temperature: 0.7, maxOutputTokens: 600 },
+      generationConfig: { temperature: 0.3, maxOutputTokens: 400 },
     };
     if (system) {
       body.systemInstruction = { role: "user", parts: [{ text: system }] };
